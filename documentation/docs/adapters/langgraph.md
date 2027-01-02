@@ -94,14 +94,12 @@ async def run_workflow(input: WorkflowInput) -> WorkflowOutput:
 
 ### Automatic Endpoints
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `POST /workflow` | Run graph synchronously |
-| `POST /workflow/stream` | Run with node-level streaming |
-| `GET /workflow/{run_id}` | Get run status and result |
-| `GET /workflow/{run_id}/events` | Replay event stream |
-| `POST /workflow/{run_id}/resume` | Resume from checkpoint |
-| `GET /workflow/{run_id}/state` | Get current graph state |
+| Endpoint | Description |
+|----------|-------------|
+| `POST /workflow` | Run the graph. With `stream=True`, the response is streamed. |
+
+FastAgentic does not register run status, event replay, state or resume routes
+for this endpoint.
 
 ### LangGraph-Specific Features
 
@@ -129,14 +127,6 @@ node_start: {name: "write"}
 In `stream_mode="updates"`, `stream()` emits a `checkpoint` event with
 `{"node": node_name}` for each node selected by `checkpoint_nodes` (all by default).
 Use `stream_events()` for detailed model and tool events.
-
-```bash
-# Resume from last checkpoint after failure
-curl -X POST /workflow/run-123/resume
-
-# Or resume from specific checkpoint
-curl -X POST /workflow/run-123/resume?checkpoint=chk-456
-```
 
 **Human-in-the-Loop**
 
@@ -314,11 +304,9 @@ Usage:
 ```bash
 # Start workflow
 curl -X POST /content -d '{"topic": "AI trends"}'
-# Returns: {run_id: "run-123", status: "interrupted", node: "review"}
-
-# Approve and continue
-curl -X POST /content/run-123/resume -d '{"approved": true}'
 ```
+
+FastAgentic does not register an HTTP route for approving or resuming this run.
 
 ## Next Steps
 
