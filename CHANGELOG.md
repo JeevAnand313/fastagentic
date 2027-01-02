@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `LangGraphAdapter.resume_from` now finds checkpoints and keeps the caller's new input; checkpoints get a `checkpoint_id`, which `CHECKPOINT` events include (#31).
+- `LangChainAdapter.invoke()` now saves message text and type or structured Pydantic data in the final checkpoint (#37).
 - `LangGraphAdapter` "updates" streaming now reports interrupts as a `MESSAGE` event and no longer checkpoints nodes that return `None` (#29).
 - `/ready` reports an initialized PostgreSQL durable store as ready, and its engine is now disposed on shutdown (#43).
 - `RateLimit` now evicts idle/expired request and token buckets (including via a periodic sweep every 1,000 calls) and uses `time.monotonic()` instead of `time.time()` (#57).
@@ -42,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Redis durable stores now accept TLS (`rediss://`) and Unix socket (`unix://`) URLs. Unsupported URL schemes produce a warning (#44).
 - Helm runtime chart rendering and health probes.
 - Export `VariableType` from `fastagentic.prompts` and `InMemoryWorkerRegistry` from `fastagentic.cluster`, and correct related documentation imports.
+- Correct the MCP and A2A protocol quickstart examples (#84).
 
 ## [1.2.2] - 2026-05-06
 
